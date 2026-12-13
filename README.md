@@ -1,7 +1,7 @@
 # Designing Civic AI Together
 
 Website for the CHI 2027 workshop, to be served at
-<https://tulanecs.github.io/civicai>.
+<Link>.
 
 ## Run locally
 
