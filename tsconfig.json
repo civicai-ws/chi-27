@@ -4,15 +4,10 @@
     "paths": {
       "@/*": ["./src/*"],
       "@components/*": ["./src/components/*"],
-      "@content/*": ["./src/content/*"],
-      "@data/*": ["./src/data_files/*"],
-      "@images/*": ["./src/images/*"],
       "@scripts/*": ["./src/assets/scripts/*"],
-      "@styles/*": ["./src/assets/styles/*"],
-      "@utils/*": ["./src/utils/*"],
-      "@views/*": ["./src/views/*"]
+      "@styles/*": ["./src/assets/styles/*"]
     }
   },
-  "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist"]
+  "include": [".astro/types.d.ts", "src/**/*", "*.mjs"],
+  "exclude": ["dist", "PACE-main"]
 }

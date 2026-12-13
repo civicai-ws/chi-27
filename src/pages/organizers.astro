@@ -1,0 +1,149 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import MainLayout from '@/layouts/MainLayout.astro';
+import asad from '../images/organizers/s-mah-noor-asad.png';
+import culotta from '../images/organizers/aron-culotta.jpg';
+import eslami from '../images/organizers/motahhare-eslami.jpg';
+import hassan from '../images/organizers/saad-hassan.jpeg';
+import mattei from '../images/organizers/nicholas-mattei.jpg';
+import zimmerman from '../images/organizers/john-zimmerman.jpg';
+
+interface Organizer {
+  name: string;
+  affiliation: string;
+  bio: string;
+  photo?: ImageMetadata;
+  website?: string;
+}
+
+// Same order as the authors on the proposal.
+const organizers: Organizer[] = [
+  {
+    name: 'Syeda Mah Noor Asad',
+    affiliation: 'Tulane University',
+    photo: asad,
+    bio: 'PhD student working at the intersection of AI, accessibility, and civic-sector technologies.',
+  },
+  {
+    name: 'Ji-Youn Jung',
+    affiliation: 'Carnegie Mellon University',
+    bio: 'PhD student at the Human-Computer Interaction Institute, studying large language models as a new class of design material.',
+  },
+  {
+    name: 'Saad Hassan',
+    affiliation: 'Tulane University',
+    photo: hassan,
+    website: 'https://saadh.info/',
+    bio: 'Assistant Professor, director of the NOLA A11y Lab and co-director of the HCC Group. Researches human-AI systems that make communication, information, and public services accessible.',
+  },
+  {
+    name: 'Nicholas Mattei',
+    affiliation: 'Tulane University',
+    photo: mattei,
+    website: 'http://www.nickmattei.net/',
+    bio: 'Associate Professor of Computer Science and chair of ACM SIGAI. Researches computational social choice, preference aggregation, and AI ethics.',
+  },
+  {
+    name: 'Aron Culotta',
+    affiliation: 'Tulane University',
+    photo: culotta,
+    website: 'https://www.cs.tulane.edu/~aculotta/',
+    bio: 'Nicholas J. Altiero Professor of Computer Science and Director of the Center for Community-Engaged AI.',
+  },
+  {
+    name: 'Motahhare Eslami',
+    affiliation: 'Carnegie Mellon University',
+    photo: eslami,
+    website: 'https://www.motahhare.com/',
+    bio: 'Assistant Professor studying how everyday users audit algorithms and how cities govern AI through procurement.',
+  },
+  {
+    name: 'John Zimmerman',
+    affiliation: 'Carnegie Mellon University',
+    photo: zimmerman,
+    website: 'https://www.cs.cmu.edu/~johnz/',
+    bio: 'Tang Family Professor of AI and HCI, working on human-AI interaction, human-agent and robot interaction, and AI innovation.',
+  },
+  {
+    name: 'Devansh Saxena',
+    affiliation: 'University of Wisconsin–Madison',
+    bio: 'Assistant Professor examining how human-AI interaction unfolds in the public sector.',
+  },
+  {
+    name: 'Erina Seh-Young Moon',
+    affiliation: 'University of Toronto',
+    bio: 'PhD candidate studying the design and impact of adopting AI systems within public agencies.',
+  },
+  {
+    name: 'Shion Guha',
+    affiliation: 'University of Toronto',
+    bio: 'Assistant Professor studying how governments use AI to allocate public resources, and author of Human-Centered Data Science.',
+  },
+  {
+    name: 'Anna Kawakami',
+    affiliation: 'Carnegie Mellon University',
+    bio: 'Visiting researcher, and research scientist at the Center for Advancing Innovation and Standards for Super Intelligence in the US Department of Commerce. Explores meaningful stakeholder participation in AI systems.',
+  },
+  {
+    name: 'Min Kyung Lee',
+    affiliation: 'University of Michigan',
+    bio: 'Associate Professor and a director of the Human-AI Interaction Lab, examining the social implications of algorithms in management and governance.',
+  },
+  {
+    name: 'Christopher A. Le Dantec',
+    affiliation: 'Northeastern University',
+    bio: 'Professor working in digital civics with community and municipal partners.',
+  },
+  {
+    name: 'Carl DiSalvo',
+    affiliation: 'Georgia Institute of Technology',
+    bio: 'Professor exploring participatory design and civic technology with community and municipal partners.',
+  },
+];
+
+const initials = (name: string) => {
+  const parts = name.split(' ');
+  return parts[0][0] + parts[parts.length - 1][0];
+};
+---
+
+<MainLayout title="Organizers">
+  <div class="mx-auto prose prose-neutral max-w-3xl px-4 py-14 dark:prose-invert prose-headings:text-balance prose-a:text-orange-600 dark:prose-a:text-orange-300">
+    <h1>Organizers</h1>
+    <ul class="not-prose mt-8 grid gap-8 sm:grid-cols-2">
+      {organizers.map(person => (
+        <li class="flex items-start gap-4">
+          {person.photo ? (
+            <Image
+              src={person.photo}
+              alt=""
+              width={192}
+              height={192}
+              fit="cover"
+              class="size-24 shrink-0 rounded-full object-cover"
+            />
+          ) : (
+            <span
+              aria-hidden="true"
+              class="flex size-24 shrink-0 items-center justify-center rounded-full bg-neutral-300 text-2xl font-semibold text-neutral-700 dark:bg-neutral-700 dark:text-neutral-100"
+            >
+              {initials(person.name)}
+            </span>
+          )}
+          <div>
+            <h2 class="!m-0 !text-lg">
+              {person.website ? (
+                <a href={person.website}>{person.name}</a>
+              ) : (
+                person.name
+              )}
+            </h2>
+            <p class="!mt-0 text-sm font-medium">{person.affiliation}</p>
+            <p class="!mt-1 text-sm">{person.bio}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</MainLayout>

@@ -1,5 +1,13 @@
 ---
-import NotFoundView from '@views/NotFoundView.astro';
+import MainLayout from '@/layouts/MainLayout.astro';
+import { url } from '../url';
 ---
 
-<NotFoundView locale="en" />
+<MainLayout title="Page not found">
+  <div class="mx-auto prose prose-neutral max-w-3xl px-4 py-14 dark:prose-invert prose-headings:text-balance prose-a:text-orange-600 dark:prose-a:text-orange-300">
+    <h1>Page not found</h1>
+    <p>
+      <a href={url()}>Return to the home page</a>
+    </p>
+  </div>
+</MainLayout>

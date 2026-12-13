@@ -20,3 +20,8 @@ pnpm-debug.log*
 
 # macOS-specific files
 .DS_Store
+
+# local source material, not for publishing
+PACE-main/
+PACE-main.zip
+*.pdf

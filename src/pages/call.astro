@@ -1,0 +1,54 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import { DATES, WORKSHOP } from '../data';
+---
+
+<MainLayout title="Call for Participation">
+  <div class="mx-auto prose prose-neutral max-w-3xl px-4 py-14 dark:prose-invert prose-headings:text-balance prose-a:text-orange-600 dark:prose-a:text-orange-300">
+    <h1>Call for Participation</h1>
+    <p>
+      This in-person workshop brings together researchers, practitioners,
+      public-sector workers, and community representatives to develop a shared
+      research agenda for civic AI. Across two 90-minute sessions, selected
+      participants will give lightning talks, and all attendees will map open
+      questions and work in groups to develop and prioritize research directions
+      around two themes: designing AI for public services, and shaping AI with
+      and for communities.
+    </p>
+    <p>
+      We welcome participants from HCI, AI, public administration, urban
+      planning, policy, and community organizing, across countries and
+      governance contexts.
+    </p>
+
+    <h2>What to submit</h2>
+    <p>Submit either:</p>
+    <ul class="list-disc pl-6">
+      <li>a paper describing your research or practice, or</li>
+      <li>a one-page statement of interest.</li>
+    </ul>
+    <p>
+      We especially welcome candid reflections on lessons learned and questions
+      civic AI research should prioritize.
+    </p>
+
+    <h2>How to submit</h2>
+    <p>
+      Email your submission to
+      <a href={`mailto:${WORKSHOP.email}`}>{WORKSHOP.email}</a> by
+      <strong>{DATES[0].value}</strong>. Two organizers will review each
+      submission for relevance and potential to spark discussion.
+    </p>
+
+    <h2>After acceptance</h2>
+    <ul class="list-disc pl-6">
+      <li>All accepted submissions will appear on this website.</li>
+      <li>At least one author of each accepted submission must attend.</li>
+      <li>
+        We will publish the resulting research agenda, with interested
+        participants invited as co-authors.
+      </li>
+    </ul>
+    <p>We expect 20 to 30 participants.</p>
+  </div>
+</MainLayout>

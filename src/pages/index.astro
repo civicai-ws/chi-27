@@ -1,5 +1,129 @@
 ---
-import HomeView from '@views/HomeView.astro';
+import MainLayout from '@/layouts/MainLayout.astro';
+import HeroSection from '@components/sections/landing/HeroSection.astro';
+import HeroSectionAlt from '@components/sections/landing/HeroSectionAlt.astro';
+import FeaturesGeneral from '@components/sections/features/FeaturesGeneral.astro';
+import FeaturesStats from '@components/sections/features/FeaturesStats.astro';
+import FAQ from '@components/sections/misc/FAQ.astro';
+import AnnouncementBanner from '@components/ui/banners/AnnouncementBanner.astro';
+import { DATES, WORKSHOP } from '@/data';
+import { url } from '@/url';
+
+const themes = [
+  {
+    heading: 'Designing AI for public services',
+    content:
+      'How can agencies and public-sector workers shape, adopt, and evaluate AI, and make participatory commitments actionable and verifiable across procurement and service delivery?',
+    svg: 'dashboard',
+  },
+  {
+    heading: 'Shaping AI with and for communities',
+    content:
+      'How can residents shape, audit, and contest civic AI and use it for their own priorities? Who sets the agenda, and whose knowledge is represented?',
+    svg: 'community',
+  },
+  {
+    heading: 'Sharing experiences',
+    content:
+      'Lightning talks and collective mapping surface experiences, challenges, and open research questions.',
+    svg: 'chatBubble',
+  },
+  {
+    heading: 'Setting research directions',
+    content:
+      'Small groups design, discuss, and vote on research-direction briefs for participatory civic AI.',
+    svg: 'rocket',
+  },
+];
+
+const faqs = {
+  subTitle: 'What to know before you submit.',
+  faqs: [
+    {
+      question: 'Who should participate?',
+      answer:
+        'Researchers, practitioners, public-sector workers, and community representatives from HCI, AI, public administration, urban planning, policy, and community organizing, across countries and governance contexts.',
+    },
+    {
+      question: 'What do I submit?',
+      answer:
+        'A paper describing your research or practice, or a one-page statement of interest.',
+    },
+    {
+      question: 'Is the workshop in person?',
+      answer:
+        'Yes. At least one author of each accepted submission must attend.',
+    },
+    {
+      question: 'What happens after the workshop?',
+      answer:
+        'We will publish the resulting research agenda, with interested participants invited as co-authors.',
+    },
+  ],
+};
 ---
 
-<HomeView locale="en" />
+<MainLayout>
+  <AnnouncementBanner
+    btnId="deadline-banner"
+    title={`Submissions due ${DATES[0].value}`}
+    btnTitle="How to submit"
+    url={url('call/')}
+  />
+
+  <HeroSection
+    title='Designing <span class="whitespace-nowrap text-yellow-500 dark:text-yellow-400">Civic AI</span> Together'
+    subTitle="Research directions for public services and civic life."
+    location={WORKSHOP.venue}
+    date={WORKSHOP.conferenceDates}
+    primaryBtn="Call for Participation"
+    primaryBtnURL={url('call/')}
+    secondaryBtn="View the program"
+    secondaryBtnURL={url('program/')}
+  />
+
+  <FeaturesGeneral
+    title="What are the most pressing questions?"
+    subTitle="Public agencies increasingly use AI in decisions about benefits, housing, mobility, and safety, yet meaningful participation remains hard to achieve. We ask what must be addressed so that community members can meaningfully shape community-facing AI."
+    features={themes}
+  />
+
+  <FeaturesStats
+    title="A working workshop"
+    subTitle="Participants leave with prioritized research-direction briefs and new collaborators."
+    mainStatTitle="20–30"
+    mainStatSubTitle="expected participants"
+    stats={[
+      { stat: '2', description: '90-minute sessions' },
+      { stat: '2', description: 'themes' },
+      { stat: '3–5', description: 'minute lightning talks' },
+    ]}
+  />
+
+  <section class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full">
+    <h2 class="text-2xl font-bold text-neutral-800 md:text-3xl dark:text-neutral-200">
+      Important dates
+    </h2>
+    <dl class="mt-6 grid gap-4 md:grid-cols-3">
+      {DATES.map(date => (
+        <div class="rounded-xl bg-neutral-100 p-6 dark:bg-white/[.075]">
+          <dt class="text-sm text-neutral-600 dark:text-neutral-400">
+            {date.label}
+          </dt>
+          <dd class="mt-2 text-lg font-bold text-neutral-800 dark:text-neutral-200">
+            {date.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <FAQ title="Frequently<br>asked questions" faqs={faqs} />
+
+  <HeroSectionAlt
+    title="Join the conversation"
+    subTitle="We especially welcome candid reflections on lessons learned and questions civic AI research should prioritize."
+    url={url('call/')}
+    btnTitle="Submit your work"
+  />
+</MainLayout>
