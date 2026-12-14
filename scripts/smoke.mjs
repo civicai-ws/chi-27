@@ -14,7 +14,7 @@ let failed = false;
 for (const page of pages) {
   const html = await readFile(new URL(page, dist), 'utf-8');
   for (const [, path] of html.matchAll(
-    /(?:href|src)="\/civicai\/([^"#?]*)"/g
+    /(?:href|src)="\/civic-ai-chi-27-workshop\/([^"#?]*)"/g
   )) {
     const file = path === '' || path.endsWith('/') ? `${path}index.html` : path;
     await access(new URL(file, dist)).catch(() => {
