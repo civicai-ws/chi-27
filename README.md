@@ -1,7 +1,7 @@
 # Designing Civic AI Together
 
 Website for the CHI 2027 workshop, to be served at
-<https://civicai-ws.github.io/chi-27/>.
+<https://civicai-ws.github.io/>.
 
 ## Run locally
 
@@ -9,7 +9,7 @@ Needs Node.js 22 or newer and pnpm.
 
 ```bash
 pnpm install
-pnpm dev          # http://localhost:4321/chi-27/
+pnpm dev          # http://localhost:4321/
 pnpm build        # type-check, build and minify into dist/
 pnpm test:smoke   # check pages and internal links
 ```
