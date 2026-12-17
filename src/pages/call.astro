@@ -1,6 +1,6 @@
 ---
 import MainLayout from '@/layouts/MainLayout.astro';
-import { DATES, WORKSHOP } from '../data';
+import { CONTACTS, DATES } from '../data';
 ---
 
 <MainLayout title="Call for Participation">
@@ -22,27 +22,109 @@ import { DATES, WORKSHOP } from '../data';
     </p>
 
     <h2>What to submit</h2>
-    <p>Submit either:</p>
-    <ul class="list-disc pl-6">
-      <li>a paper describing your research or practice, or</li>
-      <li>a one-page statement of interest.</li>
-    </ul>
     <p>
-      We especially welcome candid reflections on lessons learned and questions
+      Submit either a short paper or a one-page statement of interest. We
+      especially welcome candid reflections on lessons learned and questions
       civic AI research should prioritize.
     </p>
 
+    <h3>Short / position paper</h3>
+    <p>
+      Up to <strong>4 pages</strong> in a <strong>single-column</strong> format,
+      excluding references. This is the same length as a CHI poster submission,
+      and the same format and templates apply; see the
+      <a href="https://chi2027.acm.org/authors/posters/">
+        CHI 2027 Posters page
+      </a>
+      and the
+      <a href="https://chi2027.acm.org/chi-publication-formats/">
+        CHI 2027 publication formats
+      </a>
+      . Use one of the ACM primary article templates, which anyone can open,
+      including participants who are not part of the main CHI program:
+    </p>
+    <ul class="list-disc pl-6">
+      <li>
+        <a href="https://www.overleaf.com/latex/templates/acm-conference-proceedings-master-template/pnrfvrrdbfwt">
+          LaTeX on Overleaf
+        </a>
+        : open <code>sigconf-authordraft.tex</code> and set the document class
+        to
+        <code>\documentclass[manuscript,review]{'{acmart}'}</code> to get the
+        single-column layout. Do <em>not</em> add the <code>anonymous</code>
+        option (see below).
+      </li>
+      <li>
+        <a href="https://www.acm.org/binaries/content/assets/publications/taps/acm_submission_template.docx">
+          Word template
+        </a>
+        (<code>acm_submission_template.docx</code>), which is single-column.
+      </li>
+    </ul>
+    <p>
+      Please follow SIGCHI's
+      <a href="https://sigchi.org/resources/guides-for-authors/accessibility/">
+        Guide to an Accessible Submission
+      </a>
+      .
+    </p>
+
+    <h3>One-page statement of interest</h3>
+    <p>
+      Prefer something shorter? Send a statement of interest of up to
+      <strong>one page</strong> describing your work or experience with civic AI
+      and what you hope to contribute to the workshop. The same templates work
+      here.
+    </p>
+
+    <h2>Submission policies</h2>
+    <ul class="list-disc pl-6">
+      <li>
+        <strong>Not anonymous.</strong> Papers will not be anonymized. Include
+        all authors' names, affiliations, and email addresses inside the PDF
+        itself, as well as in your email.
+      </li>
+      <li>
+        <strong>Non-archival.</strong> Submissions will not be published in the
+        ACM Digital Library, so you remain free to submit the work elsewhere.
+        Accepted submissions will be posted on this website, and you can opt out
+        of that when you submit.
+      </li>
+      <li>
+        <strong>Light review.</strong> Each submission will receive a light
+        review from up to two organizers, for relevance and potential to spark
+        discussion.
+      </li>
+    </ul>
+
     <h2>How to submit</h2>
     <p>
-      Email your submission to
-      <a href={`mailto:${WORKSHOP.email}`}>{WORKSHOP.email}</a>. Submission
-      deadline: <strong>{DATES[0].value}</strong>. Two organizers will review
-      each submission for relevance and potential to spark discussion.
+      Email one PDF to the organizers:
+      {CONTACTS.map((contact, i) => (
+        <>
+          {i > 0 && (i === CONTACTS.length - 1 ? ', and ' : ', ')}
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        </>
+      ))}
+      . Remember to list every author's name and email in the PDF.
     </p>
+    <ul class="list-disc pl-6">
+      <li>
+        Submission deadline: <strong>{DATES[0].value}</strong>. The deadline can
+        be extended if needed.
+      </li>
+      <li>
+        Decision notification: <strong>{DATES[1].value}</strong>, ahead of the
+        March 4 early-bird registration deadline for CHI.
+      </li>
+    </ul>
 
     <h2>After acceptance</h2>
     <ul class="list-disc pl-6">
-      <li>All accepted submissions will appear on this website.</li>
+      <li>
+        Accepted submissions will appear on this website, unless the authors opt
+        out.
+      </li>
       <li>At least one author of each accepted submission must attend.</li>
       <li>
         We will publish the resulting research agenda, with interested

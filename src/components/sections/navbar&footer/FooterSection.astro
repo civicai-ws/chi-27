@@ -1,6 +1,6 @@
 ---
 import BrandLogo from '@components/BrandLogo.astro';
-import { navLinks, WORKSHOP } from '@/data';
+import { CONTACTS, navLinks, WORKSHOP } from '@/data';
 import { url } from '@/url';
 
 const linkClass =
@@ -31,11 +31,20 @@ const headingClass = 'font-bold text-neutral-800 dark:text-neutral-200';
       </div>
       <div>
         <h2 class={headingClass}>Contact</h2>
-        <p class="mt-3">
-          <a href={`mailto:${WORKSHOP.email}`} class={`${linkClass} break-all`}>
-            {WORKSHOP.email}
-          </a>
-        </p>
+        <ul class="mt-3 space-y-2">
+          {CONTACTS.map(contact => (
+            <li>
+              {contact.name}
+              <br />
+              <a
+                href={`mailto:${contact.email}`}
+                class={`${linkClass} break-all`}
+              >
+                {contact.email}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
     <p class="mt-9 text-sm text-neutral-600 sm:mt-12 dark:text-neutral-400">
