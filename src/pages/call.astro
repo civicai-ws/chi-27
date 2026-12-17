@@ -99,14 +99,9 @@ import { DATES, WORKSHOP } from '../data';
 
     <h2>How to submit</h2>
     <p>
-      Email one PDF to the organizers:
-      {CONTACTS.map((contact, i) => (
-        <>
-          {i > 0 && (i === CONTACTS.length - 1 ? ', and ' : ', ')}
-          <a href={`mailto:${contact.email}`}>{contact.email}</a>
-        </>
-      ))}
-      . Remember to list every author's name and email in the PDF.
+      Email one PDF to
+      <a href={`mailto:${WORKSHOP.email}`}>{WORKSHOP.email}</a>. Remember to
+      list every author's name and email in the PDF.
     </p>
     <ul class="list-disc pl-6">
       <li>
