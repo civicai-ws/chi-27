@@ -9,10 +9,10 @@ export const WORKSHOP = {
 };
 
 export const DATES = [
-  { label: 'Submissions due', value: 'February 12, 2027 (AoE, tentative)' },
+  { label: 'Submissions due', value: 'February 12, 2027 (AoE)' },
   {
     label: 'Notification of acceptance',
-    value: 'February 23, 2027 (tentative)',
+    value: 'February 23, 2027',
   },
   {
     label: 'Workshop',
