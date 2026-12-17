@@ -6,6 +6,8 @@ export const WORKSHOP = {
   venue: 'CHI 2027, Pittsburgh, PA, USA',
   conferenceDates: 'May 10–14, 2027',
   email: 'participatoryaidesign@gmail.com',
+  // Paste the Google Form link here once it exists.
+  submissionFormUrl: '',
 };
 
 export const DATES = [

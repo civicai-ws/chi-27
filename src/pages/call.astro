@@ -84,7 +84,7 @@ import { DATES, WORKSHOP } from '../data';
         <strong>Non-archival.</strong> Submissions will not be published in the
         ACM Digital Library, so you remain free to submit the work elsewhere.
         Accepted submissions will be posted on this website, and you can opt out
-        of that when you submit.
+        of that in the submission form.
       </li>
       <li>
         <strong>Light review.</strong> Each submission will receive a light
@@ -95,9 +95,18 @@ import { DATES, WORKSHOP } from '../data';
 
     <h2>How to submit</h2>
     <p>
-      Email one PDF to
-      <a href={`mailto:${WORKSHOP.email}`}>{WORKSHOP.email}</a>. Remember to
-      list every author's name and email in the PDF.
+      Submit your PDF through our Google Form
+      {WORKSHOP.submissionFormUrl ? (
+        <>
+          : <a href={WORKSHOP.submissionFormUrl}>open the submission form</a>
+        </>
+      ) : (
+        ' (the link will be posted here soon)'
+      )}
+      . Remember to list every author's name and email in the PDF, and use the
+      form to tell us if you want to opt out of having your submission posted on
+      this website. Questions? Email
+      <a href={`mailto:${WORKSHOP.email}`}>{WORKSHOP.email}</a>.
     </p>
     <ul class="list-disc pl-6">
       <li>
