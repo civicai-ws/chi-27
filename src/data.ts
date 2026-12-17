@@ -1,6 +1,6 @@
 // Workshop details used across pages. Edit here.
 export const WORKSHOP = {
-  shortName: 'Designing Civic AI Together',
+  shortName: "Designing Civic AI Together @ CHI'27",
   title:
     'Designing Civic AI Together: Research Directions for Public Services and Civic Life',
   venue: 'CHI 2027, Pittsburgh, PA, USA',
