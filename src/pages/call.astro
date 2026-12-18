@@ -72,15 +72,15 @@ import { DATES, WORKSHOP } from '../data';
 
     <h2>How to submit</h2>
     <p>
-      Submit your PDF through our Google Form
+      Submit your PDF through our{' '}
       {WORKSHOP.submissionFormUrl ? (
         <>
-          : <a href={WORKSHOP.submissionFormUrl}>open the submission form</a>
+          <a href={WORKSHOP.submissionFormUrl}>Google Form</a>.
         </>
       ) : (
-        ' (the link will be posted here soon)'
+        'Google Form (the link will be posted here soon).'
       )}
-      . Remember to list every author's name and email in the PDF, and use the
+      Remember to list every author's name and email in the PDF, and use the
       form to tell us if you want to opt out of having your submission posted on
       this website. Questions? Email
       <a href={`mailto:${WORKSHOP.email}`}>{WORKSHOP.email}</a>.
