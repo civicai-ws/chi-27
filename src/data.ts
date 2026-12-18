@@ -7,7 +7,7 @@ export const WORKSHOP = {
   conferenceDates: 'May 10–14, 2027',
   email: 'participatoryaidesign@gmail.com',
   // Paste the Google Form link here once it exists.
-  submissionFormUrl: '',
+  submissionFormUrl: 'https://forms.gle/Acfh9q4PYwjLekJg9',
 };
 
 export const DATES = [
